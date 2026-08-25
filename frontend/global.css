@@ -16,11 +16,11 @@ body {
 main {
   display: flex;
   width: 100vw;
-  height: 100vh;  
+  height: 100vh;
   overflow: hidden;
 }
 
-.chat-dashboard{
+.chat-dashboard {
   display: flex;
   flex-direction: column;
   flex: 1;

@@ -85,7 +85,7 @@
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
-  flex: 1; 
+  flex: 1;
 }
 
 .itemList {
@@ -169,4 +169,11 @@
 .plan {
   font-size: 12px;
   color: #8e8e8e;
+}
+
+
+@media (max-width: 720px) {
+  .sidebar {
+    display: none;
+  }
 }
