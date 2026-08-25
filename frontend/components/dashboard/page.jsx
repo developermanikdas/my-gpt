@@ -1,10 +1,12 @@
 import { useState } from "react";
 import axios from "axios";
 
-import Sidebar from "./sidebar/Sidebar.jsx"
+import Sidebar from "./sidebar/Sidebar.jsx";
 import QueryInput from "./input/QueryInput.jsx";
 import WelcomeDashboard from "./chat/WelcomeDashboard.jsx";
 import ChatMessages from "./chat/ChatMessages.jsx";
+
+const backendUrl = process.env.NEXT_PUBLIC_BACKEND_URL || "http://localhost:9090";
 
 
 
@@ -28,7 +30,7 @@ const Dashboard = () => {
         setChatStarted(true);
 
         const response = axios
-            .post("http://localhost:9090/chat/new", { input: userInput })
+            .post(`${backendUrl}/chat/new`, { input: userInput })
             .then((response) => {
                 const output = response.data; 
                 const newChat = { role: output.role || "assistant", content: output.content }
