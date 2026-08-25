@@ -10,8 +10,12 @@ const app = express();
 app.use(express.json());
 app.use(cors());
 
+app.get("/health-check", (req, res) => {
+    res.status(200).send("OK");
+});
+
 app.get("/", (req, res) => {
-    res.send("Welcome to My GPT");
+    res.status(200).send("Welcome to My GPT");
 });
 
 app.post("/chat/new", async (req, res) => {
