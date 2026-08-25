@@ -1,0 +1,88 @@
+/* welcomeDashboard.module.css */
+
+.container {
+  display: flex;
+  flex-direction: column;
+  min-height: 100%;
+  width: 100%;
+  color: #ececec;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 24px;
+  box-sizing: border-box;
+}
+
+.content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  max-width: 768px;
+}
+
+.greetingSection {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 36px;
+  text-align: center;
+}
+
+.title {
+  font-size: 32px;
+  font-weight: 600;
+  margin: 0;
+  letter-spacing: -0.02em;
+  color: #ffffff;
+}
+
+.subtitle {
+  font-size: 16px;
+  color: #8e8e8e;
+  margin: 0;
+}
+
+.suggestionsGrid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+  width: 100%;
+}
+
+@media (max-width: 640px) {
+  .suggestionsGrid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.suggestionCard {
+  background-color: #212121;
+  border: 1px solid #333333;
+  border-radius: 12px;
+  padding: 16px;
+  text-align: left;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  color: #c5c5d2;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.suggestionCard:hover {
+  background-color: #2f2f2f;
+  border-color: #4a4a4a;
+  transform: translateY(-1px);
+}
+
+.cardTitle {
+  font-weight: 600;
+  font-size: 14px;
+  color: #ececec;
+}
+
+.cardSubtitle {
+  color: #8e8e8e;
+  font-size: 13px;
+}

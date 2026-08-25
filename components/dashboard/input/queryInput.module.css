@@ -1,0 +1,114 @@
+/* queryInput.module.css */
+
+.container {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 24px;
+    box-sizing: border-box;
+    background: linear-gradient(180deg, transparent, #212121 80%);
+    height: 140px;
+    position: absolute;
+    bottom: 0;
+}
+
+.inputWrapper {
+    display: flex;
+    align-items: flex-end;
+    width: 100%;
+    background-color: #2f2f2f;
+    border-radius: 50px;
+    padding: 8px 12px;
+    box-sizing: border-box;
+    border: 1px solid #424242;
+    box-shadow: 0 0 15px rgba(0, 0, 0, 0.1);
+    max-width: 800px;
+}
+
+.inputWrapper:focus-within {
+    border-color: #565656;
+}
+
+.attachButton {
+    background: transparent;
+    border: none;
+    color: #ececec;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    margin-bottom: 4px;
+    transition: background-color 0.2s;
+}
+
+.attachButton:hover {
+    background-color: #424242;
+}
+
+.textarea {
+    flex: 1;
+    background: transparent;
+    border: none;
+    color: #ececec;
+    font-family: inherit;
+    font-size: 16px;
+    padding: 10px 12px;
+    resize: none;
+    outline: none;
+    line-height: 1.5;
+    max-height: 200px;
+    overflow-y: auto;
+}
+
+.textarea::placeholder {
+    color: #8e8e8e;
+}
+
+.textarea::-webkit-scrollbar {
+    width: 4px;
+}
+
+.textarea::-webkit-scrollbar-thumb {
+    background-color: #565656;
+    border-radius: 4px;
+}
+
+.sendButton {
+    background-color: #ececec;
+    color: #171717;
+    border: none;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    margin-bottom: 4px;
+    transition: opacity 0.2s;
+}
+
+.sendButton:hover {
+    opacity: 0.8;
+}
+
+.sendButtonDisabled {
+    opacity: 0.3;
+    cursor: not-allowed;
+}
+
+.sendButtonDisabled:hover {
+    opacity: 0.3;
+}
+
+.disclaimer {
+    font-size: 12px;
+    color: #8e8e8e;
+    margin-top: 12px;
+    text-align: center;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
