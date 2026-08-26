@@ -4,14 +4,9 @@ import dotenv from "dotenv";
 dotenv.config();
 const groq = new Groq();
 
-const getGroqResponse = async (input) => {
+const getGroqResponse = async (messages) => {
     return groq.chat.completions.create({
-        messages: [
-            {
-                role: "user",
-                content: input,
-            },
-        ],
+        messages: messages,
         model: "openai/gpt-oss-20b",
     });
 };
