@@ -91,7 +91,7 @@
 .messageContentWrapper {
   display: flex;
   flex-direction: column;
-  max-width: 82%;
+  max-width: 100%;
 }
 
 .userRow .messageContentWrapper {
@@ -103,7 +103,7 @@
 }
 
 .messageBubble {
-  padding: 12px 18px;
+  padding: 4px 18px;
   font-size: 15px;
   line-height: 1.6;
   word-break: break-word;
@@ -111,7 +111,7 @@
 }
 
 .userBubble {
-  background-color: #2f2f2f;
+  background-color: #4b8bfa;
   border: 1px solid #424242;
   border-radius: 18px 18px 4px 18px;
   color: #ffffff;
@@ -119,11 +119,11 @@
 }
 
 .assistantBubble {
-  background-color: #212121;
+  /* background-color: #212121;
   border: 1px solid #333333;
   border-radius: 18px 18px 18px 4px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15); */
   color: #ececec;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
 }
 
 .messageText {
@@ -137,7 +137,7 @@
   align-items: center;
   gap: 6px;
   margin-top: 4px;
-  opacity: 0;
+  /* opacity: 0; */
   transition: opacity 0.2s ease;
 }
 
@@ -157,11 +157,13 @@
   padding: 3px 8px;
   border-radius: 4px;
   cursor: pointer;
+  padding: 12px;
+
   transition: all 0.15s ease;
 }
 
 .copyBtn:hover {
-  background-color: #2f2f2f;
+  background-color: #1c1c1c;
   color: #ffffff;
 }
 

@@ -3,7 +3,7 @@
 import styles from "./sidebar.module.css";
 import { FolderClosed, Search, MessageCirclePlus } from "lucide-react";
 
-export default function Sidebar() {
+export default function Sidebar({ chats, handleNewChat }) {
   return (
     <aside className={styles.sidebar}>
       {/* Top Section */}
@@ -18,7 +18,7 @@ export default function Sidebar() {
           <div
             className={styles.icon}
             title="New Chat"
-            // onClick={onNewChat}
+            onClick={handleNewChat}
             role="button"
             tabIndex={0}
           >
@@ -62,15 +62,16 @@ export default function Sidebar() {
       <div className={styles.section}>
         <div className={styles.sectionTitle}>Chats</div>
         <div className={styles.itemList}>
-          <div className={`${styles.item}`} role="button" tabIndex={0}>
-            <span className={styles.truncateText}>Chat 1</span>
-          </div>
-          <div className={`${styles.item}`} role="button" tabIndex={0}>
-            <span className={styles.truncateText}>Chat 2</span>
-          </div>
-          <div className={`${styles.item}`} role="button" tabIndex={0}>
-            <span className={styles.truncateText}>Chat 3</span>
-          </div>
+
+          {chats.map((chats, index) => {
+            if (chats.role === "user") {
+              return (
+                <div key={index} className={styles.item} role="button" tabIndex={0}>
+                  <span className={styles.truncateText}>{chats.content}</span>
+                </div>
+              )
+            }
+          })}
         </div>
       </div>
 

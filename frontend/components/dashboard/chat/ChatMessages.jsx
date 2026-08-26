@@ -4,6 +4,11 @@ import { useEffect, useRef, useState } from "react";
 import { Copy, Check, Sparkles, User } from "lucide-react";
 import styles from "./chatMessages.module.css";
 
+import Markdown from 'react-markdown';
+import remarkGfm from 'remark-gfm';
+import rehypeHighlight from 'rehype-highlight';
+import 'highlight.js/styles/github-dark.css';
+
 export default function ChatMessages({ chats = [], loading = false }) {
   const scrollRef = useRef(null);
   const [copiedIndex, setCopiedIndex] = useState(null);
@@ -31,25 +36,27 @@ export default function ChatMessages({ chats = [], loading = false }) {
           return (
             <div
               key={index}
-              className={`${styles.messageRow} ${
-                isUser ? styles.userRow : styles.assistantRow
-              }`}
+              className={`${styles.messageRow} ${isUser ? styles.userRow : styles.assistantRow
+                }`}
             >
               {/* Avatar for Assistant */}
-              {!isUser && (
+              {/* {!isUser && (
                 <div className={styles.assistantAvatar}>
                   <Sparkles size={16} />
                 </div>
-              )}
+              )} */}
 
               {/* Message Content */}
               <div className={styles.messageContentWrapper}>
                 <div
-                  className={`${styles.messageBubble} ${
-                    isUser ? styles.userBubble : styles.assistantBubble
-                  }`}
+                  className={`${styles.messageBubble} ${isUser ? styles.userBubble : styles.assistantBubble
+                    }`}
                 >
-                  <p className={styles.messageText}>{chat.content}</p>
+                  <div className={styles.messageText}>
+                    <Markdown remarkPlugins={[remarkGfm]} rehypePlugins={[rehypeHighlight]}>
+                      {chat.content}
+                    </Markdown>
+                  </div>
                 </div>
 
                 {/* Copy action button */}
@@ -75,12 +82,12 @@ export default function ChatMessages({ chats = [], loading = false }) {
                 </div>
               </div>
 
-              {/* Avatar for User */}
+              {/* Avatar for User
               {isUser && (
                 <div className={styles.userAvatar}>
                   <User size={15} />
                 </div>
-              )}
+              )} */}
             </div>
           );
         })}

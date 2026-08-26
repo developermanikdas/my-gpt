@@ -90,6 +90,7 @@
   cursor: pointer;
   margin-bottom: 4px;
   transition: opacity 0.2s;
+  margin-left: 12px;
 }
 
 .sendButton:hover {

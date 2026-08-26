@@ -25,7 +25,7 @@ const suggestions = [
   },
 ];
 
-export default function WelcomeDashboard() {
+export default function WelcomeDashboard({ setUserInput }) {
   return (
     <div className={styles.container}>
       <div className={styles.content}>
@@ -41,6 +41,7 @@ export default function WelcomeDashboard() {
             <button
               key={index}
               className={styles.suggestionCard}
+              onClick={() => setUserInput(item.prompt)}
             >
               <div className={styles.cardTitle}>{item.title}</div>
               <div className={styles.cardSubtitle}>{item.subtitle}</div>

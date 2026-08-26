@@ -28,7 +28,15 @@ export default function QueryInput({ userInput, setUserInput, handleSubmit }) {
           placeholder="Message ChatGPT..."
           rows={1}
           value={userInput}
-          onChange={(e) => setUserInput(e.target.value)}
+          onKeyDown={(e) => {
+            if (e.key == "Enter" && !e.shiftKey) {
+              e.preventDefault()
+              handleSubmit();
+            }
+          }}
+          onChange={(e) => {
+            setUserInput(e.target.value)
+          }}
         />
 
         <button
