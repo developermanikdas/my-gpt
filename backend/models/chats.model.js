@@ -19,6 +19,6 @@ const ChatShema = new mongoose.Schema({
     ]
 })
 
-const Chat = new mongoose.model("Chat", ChatShema);
+const Chat = mongoose.models.Chat || mongoose.model("Chat", ChatShema);
 
 export default Chat;

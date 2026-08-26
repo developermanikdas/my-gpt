@@ -13,6 +13,6 @@ const ProjectShema = new mongoose.Schema({
     ]
 })
 
-const Project = new mongoose.model("Project", ProjectShema);
+const Project = mongoose.models.Project || mongoose.model("Project", ProjectShema);
 
 export default Project; 

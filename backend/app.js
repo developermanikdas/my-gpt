@@ -21,32 +21,58 @@ app.get("/", (req, res) => {
 });
 
 app.post("/chat/new", async (req, res) => {
-    const userInput = req.body.userInput;
+    try {
+        const { userInput, chatId } = req.body;
+        if (!userInput) {
+            return res.status(400).json({ error: "userInput is required" });
+        }
 
-    const newChat = new Chat({
-        title: userInput,
-        messages: [{ role: "user", content: userInput }]
-    })
-    const savedChats = await newChat.save();
+        let chatDoc = null;
+        if (chatId) {
+            chatDoc = await Chat.findById(chatId);
+        }
 
+        if (!chatDoc) {
+            chatDoc = new Chat({
+                title: userInput.slice(0, 50),
+                messages: [{ role: "user", content: userInput }]
+            });
+        } else {
+            chatDoc.messages.push({ role: "user", content: userInput });
+        }
 
-    const messages = savedChats.messages.map((msg) => ({
-        role: msg.role,
-        content: msg.content
-    }));
+        await chatDoc.save();
 
+        const messages = chatDoc.messages.map((msg) => ({
+            role: msg.role,
+            content: msg.content
+        }));
 
-    const response = await getGroqResponse(messages);
-    const { role, content } = response.choices[0].message;
+        const response = await getGroqResponse(messages);
+        const { role, content } = response.choices[0].message;
 
-    savedChats.messages.push({ role, content });
-    await savedChats.save();
+        chatDoc.messages.push({ role, content });
+        await chatDoc.save();
 
-    res.send({ role, content, chatId: savedChats._id });
+        res.send({ role, content, chatId: chatDoc._id });
+    } catch (error) {
+        console.error("Error in /chat/new:", error);
+        res.status(500).json({ error: error.message || "Failed to process chat" });
+    }
 });
 
 
-// 2. Add endpoint to load a chat by ID
+// Get all chats for sidebar
+app.get("/chat/all", async (req, res) => {
+    try {
+        const chats = await Chat.find({}, "_id title").sort({ _id: -1 });
+        res.json(chats);
+    } catch (err) {
+        res.status(500).json({ error: err.message });
+    }
+});
+
+// Load a chat by ID
 app.get("/chat/:chatId", async (req, res) => {
     try {
         const chat = await Chat.findById(req.params.chatId);
